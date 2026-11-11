@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.local
+.claude/CLAUDE.md
+AGENTS.override.md
+node_modules/
+target/
+dist/
+*.log
