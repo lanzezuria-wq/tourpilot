@@ -3,6 +3,7 @@ package com.tourpilot.repository;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 import com.tourpilot.dto.TourRouteResponse;
+import com.tourpilot.dto.CreateTourRouteRequest;
 
 import java.util.Optional;
 import java.util.List;
@@ -50,6 +51,28 @@ public class TourRouteRepository {
                 .param("id", id)
                 .query(TourRouteResponse.class)
                 .optional();
+    }
+
+    public TourRouteResponse create(CreateTourRouteRequest request){
+        String sql = """
+                insert into public.tour_routes(
+                    name,
+                    destination,
+                    days
+                )
+                values(
+                    :name,
+                    :destination,
+                    :days
+                )
+                returning id, name, destination, days
+                """;
+        return jdbcClient.sql(sql)
+                .param("name",request.name().strip())
+                .param("destination",request.destination().strip())
+                .param("days",request.days())
+                .query(TourRouteResponse.class)
+                .single();
     }
 
 }

@@ -1,14 +1,14 @@
 package com.tourpilot.controller;
 
 
+import com.tourpilot.dto.CreateTourRouteRequest;
 import com.tourpilot.dto.TourRouteResponse;
 import com.tourpilot.repository.TourRouteRepository;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestParam;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -42,5 +42,18 @@ public class TourRouteController {
             return ResponseEntity.badRequest().build();
         }
         return ResponseEntity.of(tourRouteRepository.findById(id));
+    }
+
+
+    @PostMapping("/api/tour-routes")
+    public ResponseEntity<TourRouteResponse> createRoute(
+            @Valid @RequestBody CreateTourRouteRequest request
+            ){
+        TourRouteResponse createRoute = tourRouteRepository.create(request);
+
+        URI location= URI.create("/api/tour-routes/" + createRoute.id());
+
+        return ResponseEntity.created(location)
+                .body(createRoute);
     }
 }
