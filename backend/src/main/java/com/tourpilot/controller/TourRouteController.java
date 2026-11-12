@@ -5,6 +5,9 @@ import com.tourpilot.dto.TourRouteResponse;
 import com.tourpilot.repository.TourRouteRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -19,7 +22,25 @@ public class TourRouteController {
 
 
     @GetMapping("/api/tour-routes")
-    public List<TourRouteResponse> listRoutes() {
-        return tourRouteRepository.findAll();
+    public List<TourRouteResponse> listRoutes(
+            @RequestParam(name = "destination", defaultValue = "") String destination
+    ) {
+        String normalizedDestination = destination.strip();
+
+        if (normalizedDestination.isEmpty()) {
+            return tourRouteRepository.findAll();
+        }
+        return tourRouteRepository.findByDestination(normalizedDestination);
+    }
+
+
+    @GetMapping("/api/tour-routes/{id}")
+    public ResponseEntity<TourRouteResponse> getRoute(
+            @PathVariable("id") Long id
+    ) {
+        if (id <= 0) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.of(tourRouteRepository.findById(id));
     }
 }

@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 import com.tourpilot.dto.TourRouteResponse;
 
+import java.util.Optional;
 import java.util.List;
 
 @Repository
@@ -25,4 +26,30 @@ public class TourRouteRepository {
                 .query(TourRouteResponse.class)
                 .list();
     }
+
+    public List<TourRouteResponse> findByDestination(String destination) {
+        String sql = """
+                select id,name, destination, days
+                from public.tour_routes
+                where destination = :destination
+                order by id
+                """;
+        return jdbcClient.sql(sql)
+                .param("destination", destination)
+                .query(TourRouteResponse.class)
+                .list();
+    }
+
+    public Optional<TourRouteResponse> findById(Long id) {
+        String sql = """
+                select id,name,destination, days
+                from public.tour_routes
+                where id = :id
+                """;
+        return jdbcClient.sql(sql)
+                .param("id", id)
+                .query(TourRouteResponse.class)
+                .optional();
+    }
+
 }
