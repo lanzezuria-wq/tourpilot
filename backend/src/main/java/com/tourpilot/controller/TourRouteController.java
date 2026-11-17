@@ -3,6 +3,7 @@ package com.tourpilot.controller;
 
 import com.tourpilot.dto.CreateTourRouteRequest;
 import com.tourpilot.dto.TourRouteResponse;
+import com.tourpilot.dto.UpdateTourRouteRequest;
 import com.tourpilot.repository.TourRouteRepository;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -55,5 +56,36 @@ public class TourRouteController {
 
         return ResponseEntity.created(location)
                 .body(createRoute);
+    }
+
+
+    @PutMapping("/api/tour-routes/{id}")
+    public ResponseEntity<TourRouteResponse> updateRoute(
+            @PathVariable("id")Long id,
+            @Valid @RequestBody UpdateTourRouteRequest request
+            ){
+        if (id<=0){
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.of(
+                tourRouteRepository.update(id, request)
+        );
+    }
+
+
+    @DeleteMapping("/api/tour-routes/{id}")
+    public ResponseEntity<Void> deleteRoute(
+            @PathVariable("id") Long id
+    ){
+        if (id<= 0){
+            return ResponseEntity.badRequest().build();
+        }
+
+        boolean deleted = tourRouteRepository.deleteById(id);
+
+        if (!deleted){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.noContent().build();
     }
 }

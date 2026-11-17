@@ -1,5 +1,6 @@
 package com.tourpilot.repository;
 
+import com.tourpilot.dto.UpdateTourRouteRequest;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 import com.tourpilot.dto.TourRouteResponse;
@@ -53,7 +54,7 @@ public class TourRouteRepository {
                 .optional();
     }
 
-    public TourRouteResponse create(CreateTourRouteRequest request){
+    public TourRouteResponse create(CreateTourRouteRequest request) {
         String sql = """
                 insert into public.tour_routes(
                     name,
@@ -68,11 +69,46 @@ public class TourRouteRepository {
                 returning id, name, destination, days
                 """;
         return jdbcClient.sql(sql)
-                .param("name",request.name().strip())
-                .param("destination",request.destination().strip())
-                .param("days",request.days())
+                .param("name", request.name().strip())
+                .param("destination", request.destination().strip())
+                .param("days", request.days())
                 .query(TourRouteResponse.class)
                 .single();
     }
+
+    public Optional<TourRouteResponse> update(
+            Long id,
+            UpdateTourRouteRequest request
+    ) {
+        String sql = """
+                update public.tour_routes
+                set name = :name,
+                    destination = :destination,
+                    days = :days
+                where id = :id
+                returning id, name, destination, days
+                """;
+        return jdbcClient.sql(sql)
+                .param("id", id)
+                .param("name", request.name().strip())
+                .param("destination", request.destination().strip())
+                .param("days", request.days())
+                .query(TourRouteResponse.class)
+                .optional();
+    }
+
+
+    public boolean deleteById(Long id) {
+        String sql = """
+                delete from public.tour_routes
+                where id = :id
+                """;
+
+        int affectedRows = jdbcClient.sql(sql)
+                .param("id", id)
+                .update();
+        return affectedRows > 0;
+    }
+
 
 }
