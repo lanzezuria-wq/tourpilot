@@ -2,6 +2,7 @@ package com.tourpilot.controller;
 
 
 import com.tourpilot.dto.CreateTourRouteRequest;
+import com.tourpilot.dto.TourRoutePageResponse;
 import com.tourpilot.dto.TourRouteResponse;
 import com.tourpilot.dto.UpdateTourRouteRequest;
 import com.tourpilot.repository.TourRouteRepository;
@@ -88,4 +89,27 @@ public class TourRouteController {
         }
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/api/tour-routes/page")
+    public ResponseEntity<TourRoutePageResponse> listRoutesPage(
+            @RequestParam(name = "page",defaultValue = "1") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size
+    ){
+        if (page < 1 || size < 1 || size > 100){
+            return ResponseEntity.badRequest().build();
+        }
+        List<TourRouteResponse> items =
+                tourRouteRepository.findPage(page, size);
+
+        long total = tourRouteRepository.countAll();
+
+        TourRoutePageResponse response = new TourRoutePageResponse(
+                items,
+                total,
+                page,
+                size
+        );
+        return ResponseEntity.ok(response);
+    }
+
 }

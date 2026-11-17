@@ -111,4 +111,32 @@ public class TourRouteRepository {
     }
 
 
+    public List<TourRouteResponse> findPage(int page, int size) {
+        long offset = (page - 1L) * size;
+        String sql = """
+                select id, name, destination, days
+                from public.tour_routes
+                order by id
+                limit :size
+                offset :offset
+                """;
+
+        return jdbcClient.sql(sql)
+                .param("size", size)
+                .param("offset", offset)
+                .query(TourRouteResponse.class)
+                .list();
+    }
+
+    public long countAll() {
+        String sql = """
+                select count(*)
+                from public.tour_routes
+                """;
+
+        return jdbcClient.sql(sql)
+                .query(Long.class)
+                .single();
+    }
+
 }
