@@ -92,17 +92,28 @@ public class TourRouteController {
 
     @GetMapping("/api/tour-routes/page")
     public ResponseEntity<TourRoutePageResponse> listRoutesPage(
-            @RequestParam(name = "page",defaultValue = "1") int page,
-            @RequestParam(name = "size", defaultValue = "10") int size
+            @RequestParam(name = "page", defaultValue = "1") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size,
+            @RequestParam(name = "destination", defaultValue = "") String destination
     ){
         if (page < 1 || size < 1 || size > 100){
             return ResponseEntity.badRequest().build();
         }
-        List<TourRouteResponse> items =
-                tourRouteRepository.findPage(page, size);
 
-        long total = tourRouteRepository.countAll();
 
+        String normalizedDestination = destination.strip();
+        List<TourRouteResponse> items;
+        long total;
+
+        if (normalizedDestination.isEmpty()){
+            items = tourRouteRepository.findPage(page, size);
+            total = tourRouteRepository.countAll();
+        }else {
+            items = tourRouteRepository.findPageByDestination(
+                    normalizedDestination, page, size
+            );
+            total = tourRouteRepository.countByDestination(normalizedDestination);
+        }
         TourRoutePageResponse response = new TourRoutePageResponse(
                 items,
                 total,
