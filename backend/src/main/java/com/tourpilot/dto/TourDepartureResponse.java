@@ -2,6 +2,7 @@ package com.tourpilot.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 
 public record TourDepartureResponse (
         Long id,
@@ -10,7 +11,10 @@ public record TourDepartureResponse (
         LocalDate endDate,
         BigDecimal price,
         int capacity,
-        String status
+        String status,
+        OffsetDateTime reviewDeadlineAt,
+        OffsetDateTime bookingDeadlineAt
+
 
 ){
 }

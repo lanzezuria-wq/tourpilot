@@ -6,6 +6,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 import com.tourpilot.dto.CreateTourDepartureRequest;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class TourDepartureRepository {
@@ -14,9 +15,27 @@ public class TourDepartureRepository {
     public TourDepartureRepository(JdbcClient jdbcClient){
         this.jdbcClient = jdbcClient;
     }
+    public List<TourDepartureResponse> findBookableByRouteId(Long routeId){
+        String sql = """
+                select id, route_id, start_date, end_date,price,capacity,status,
+                    review_deadline_at, booking_deadline_at
+                from public.tour_departures
+                where route_id = :routeId
+                    and status = 'published'
+                    and start_date > cast(current_timestamp at time zone 'Asia/Shanghai' as date)
+                    and (booking_deadline_at is null or booking_deadline_at > current_timestamp)
+                order by start_date, id
+                """;
+
+        return jdbcClient.sql(sql)
+                .param("routeId",routeId)
+                .query(TourDepartureResponse.class)
+                .list();
+    }
     public List<TourDepartureResponse> findByRouteId(Long routeId){
         String sql = """
-                select id, route_id, start_date, end_date,price,capacity,status
+                select id, route_id, start_date, end_date,price,capacity,status,
+                    review_deadline_at, booking_deadline_at
                 from public.tour_departures
                 where route_id = :routeId
                 order by start_date, id
@@ -30,9 +49,16 @@ public class TourDepartureRepository {
 
     public TourDepartureResponse create(Long routeId, CreateTourDepartureRequest request) {
         String sql = """
-            insert into public.tour_departures (route_id, start_date, end_date, price, capacity)
-            values (:routeId, :startDate, :endDate, :price, :capacity)
-            returning id, route_id, start_date, end_date, price, capacity, status
+            insert into public.tour_departures(
+                route_id,start_date, end_date, price, capacity,
+                review_deadline_at, booking_deadline_at
+            )
+            values(
+                :routeId, :startDate, :endDate, :price, :capacity,
+                :reviewDeadlineAt, :bookingDeadlineAt
+            )
+            returning id, route_id, start_date, end_date,price,capacity, status,
+            review_deadline_at,booking_deadline_at
             """;
 
         return jdbcClient.sql(sql)
@@ -41,8 +67,56 @@ public class TourDepartureRepository {
                 .param("endDate", request.endDate())
                 .param("price", request.price())
                 .param("capacity", request.capacity())
+                .param("reviewDeadlineAt", request.reviewDeadlineAt())
+                .param("bookingDeadlineAt", request.bookingDeadlineAt())
                 .query(TourDepartureResponse.class)
                 .single();
+    }
+
+    public Optional<TourDepartureResponse> publish(Long departureId){
+        String sql = """
+                update public.tour_departures
+                set status = 'published'
+                where id = :departureId and status = 'draft'
+                returning id, route_id,start_date, end_date, price,capacity,status,
+                review_deadline_at, booking_deadline_at
+                """;
+
+        return  jdbcClient.sql(sql)
+                .param("departureId",departureId)
+                .query(TourDepartureResponse.class)
+                .optional();
+    }
+
+    //团期存在吗?
+
+
+    public boolean existsById(Long departureId){
+        String sql = """
+                select exists(
+                    select 1 from public.tour_departures where id = :departureId
+                )
+                """;
+
+        return jdbcClient.sql(sql)
+                .param("departureId",departureId)
+                .query(Boolean.class)
+                .single();
+    }
+
+
+    public Optional<TourDepartureResponse>  reject(Long departureId){
+        String sql = """
+                update public.tour_departures
+                set status = 'rejected'
+                where id = :departureId and status = 'draft'
+                returning id, route_id, start_date, end_date,price, capacity,status,
+                review_deadline_at, booking_deadline_at
+                """;
+        return jdbcClient.sql(sql)
+                .param("departureId", departureId)
+                .query(TourDepartureResponse.class)
+                .optional();
     }
 
 }
