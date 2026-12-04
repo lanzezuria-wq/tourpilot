@@ -4,6 +4,7 @@ package com.tourpilot.repository;
 import com.tourpilot.dto.TourBookingResponse;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
@@ -37,5 +38,19 @@ public class TourBookingRepository {
                 .param("travelerCount",travelerCount)
                 .query(TourBookingResponse.class)
                 .optional();
+    }
+
+
+    public List<TourBookingResponse> findByUserId(Long userId){
+        String sql = """
+                select id, departure_id, user_id, traveler_count, status, created_at
+                from public.tour_bookings
+                where user_id = :userId
+                order by created_at desc, id desc
+                """;
+        return jdbcClient.sql(sql)
+                .param("userId", userId)
+                .query(TourBookingResponse.class)
+                .list();
     }
 }

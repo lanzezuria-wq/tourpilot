@@ -9,13 +9,9 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.SessionAttribute;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-
+import java.util.List;
 import java.util.Optional;
 @RestController
 public class TourBookingController {
@@ -56,4 +52,18 @@ public class TourBookingController {
 
         return ResponseEntity.status(HttpStatus.CONFLICT).build();
     }
+
+
+    @GetMapping("/api/tour-bookings/me")
+    public ResponseEntity<List<TourBookingResponse>> listResponseEntity(
+            @AuthenticationPrincipal TourUserPrincipal currentUser
+    ){
+        if (currentUser == null){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        List<TourBookingResponse> bookings =
+                tourBookingRepository.findByUserId(currentUser.getUserId());
+        return ResponseEntity.ok(bookings);
+    }
+
 }

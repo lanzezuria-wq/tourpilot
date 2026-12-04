@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
+import org.springframework.security.web.util.matcher.OrRequestMatcher;
 
 
 @Configuration
@@ -41,15 +42,20 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         String bookingPath = "/api/tour-departures/*/bookings";
+        String myBookingsPath = "/api/tour-bookings/me";
+        PathPatternRequestMatcher.Builder paths = PathPatternRequestMatcher.withDefaults();
 
-        http.securityMatcher("/login","/logout",bookingPath)
+        http.securityMatcher("/login","/logout",bookingPath,myBookingsPath)
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers("/login","/logout").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(exceptions -> exceptions
                         .defaultAuthenticationEntryPointFor(
                                 new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
-                                PathPatternRequestMatcher.withDefaults().matcher(bookingPath)
+                                new OrRequestMatcher(
+                                        paths.matcher(bookingPath),
+                                        paths.matcher(myBookingsPath)
+                                )
                         ))
                 .formLogin(from -> from.defaultSuccessUrl("/api/hello",true));
 
