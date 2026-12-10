@@ -53,4 +53,83 @@ public class TourBookingRepository {
                 .query(TourBookingResponse.class)
                 .list();
     }
+
+    public Optional<TourBookingResponse> cancelPendingById(Long bookingId,Long userId){
+        String sql = """
+                update public.tour_bookings
+                set status = 'cancelled'
+                where id = :bookingId
+                    and user_id = :userId
+                    and status = 'pending'
+                returning id, departure_id, user_id, traveler_count, status, created_at
+                """;
+
+        return jdbcClient.sql(sql)
+                .param("bookingId", bookingId)
+                .param("userId", userId)
+                .query(TourBookingResponse.class)
+                .optional();
+    }
+
+    public List<TourBookingResponse> findPendingBookings(){
+        String sql = """
+                select id, departure_id, user_id, traveler_count, status, created_at
+                from public.tour_bookings
+                where status = 'pending'
+                order by created_at, id
+                """;
+
+        return jdbcClient.sql(sql)
+                .query(TourBookingResponse.class)
+                .list();
+    }
+
+    public long countApprovedTravelers(Long departureId){
+        String sql = """
+                select coalesce(sum(traveler_count), 0)
+                from public.tour_bookings
+                where departure_id = :departureId
+                    and status = 'approved'
+                """;
+
+        return  jdbcClient.sql(sql)
+                .param("departureId" , departureId)
+                .query(Long.class)
+                .single();
+    }
+
+    public Optional<TourBookingResponse> findPendingById(Long bookingId){
+        String sql = """
+                select id, departure_id, user_id, traveler_count, status, created_at
+                from public.tour_bookings
+                where id = :bookingId and status = 'pending'
+                """;
+
+        return jdbcClient.sql(sql)
+                .param("bookingId",bookingId)
+                .query(TourBookingResponse.class)
+                .optional();
+    }
+
+    public Optional<TourBookingResponse> approvePendingById(Long bookingId){
+        String sql = """
+                update public.tour_bookings b
+                set status = 'approved'
+                from public.tour_departures d
+                where b.id = :bookingId
+                    and b.status = 'pending'
+                    and b.departure_id = d.id
+                    and d.status = 'published'
+                    and d.start_date > cast(statement_timestamp() at time zone 'Asia/Shanghai' as date)
+                    and (d.review_deadline_at is null or d.review_deadline_at > statement_timestamp())
+                returning b.id, b.departure_id, b.user_id, b.traveler_count, b.status, b.created_at
+                """;
+
+        return jdbcClient.sql(sql)
+                .param("bookingId",bookingId)
+                .query(TourBookingResponse.class)
+                .optional();
+    }
+
+
 }

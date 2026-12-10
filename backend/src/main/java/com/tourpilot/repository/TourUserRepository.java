@@ -16,7 +16,7 @@ public class TourUserRepository {
 
     public Optional<TourUserCredentials> findCredentialsByUsername(String username){
         String sql = """
-                select id, username, password_hash
+                select id, username, password_hash, account_role
                 from public.tour_users
                 where username = :username
                     and password_hash is not null

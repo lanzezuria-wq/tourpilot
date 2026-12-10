@@ -119,4 +119,17 @@ public class TourDepartureRepository {
                 .optional();
     }
 
+    public  Optional<Integer> lockCapacityById(Long departureId){
+        String sql = """
+                select capacity
+                from public.tour_departures
+                where id = :departureId
+                for update
+                """;
+        return jdbcClient.sql(sql)
+                .param("departureId",departureId)
+                .query(Integer.class)
+                .optional();
+    }
+
 }

@@ -66,4 +66,28 @@ public class TourBookingController {
         return ResponseEntity.ok(bookings);
     }
 
+
+    @PostMapping("/api/tour-bookings/{bookingId}/cancel")
+    public ResponseEntity<TourBookingResponse> cancelBooking(
+            @AuthenticationPrincipal TourUserPrincipal currentUser,
+            @PathVariable("bookingId") Long bookingId
+    ){
+        if (currentUser == null){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        if (bookingId <= 0 ){
+            return ResponseEntity.badRequest().build();
+        }
+
+        Long userId = currentUser.getUserId();
+        Optional<TourBookingResponse> booking =
+                tourBookingRepository.cancelPendingById(bookingId, userId);
+        return ResponseEntity.of(booking);
+
+    }
+
+    @GetMapping("/api/operator/tour-bookings/pending")
+    public ResponseEntity<List<TourBookingResponse>> listPendingBookings(){
+        return ResponseEntity.ok(tourBookingRepository.findPendingBookings());
+    }
 }
