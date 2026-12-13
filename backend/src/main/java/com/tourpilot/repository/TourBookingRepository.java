@@ -1,6 +1,7 @@
 package com.tourpilot.repository;
 
 
+import com.tourpilot.dto.MyTourBookingResponse;
 import com.tourpilot.dto.TourBookingResponse;
 import org.springframework.stereotype.Repository;
 
@@ -32,6 +33,8 @@ public class TourBookingRepository {
                     where b.departure_id = d.id
                         and b.status = 'approved'
                     ), 0)
+                    and (d.booking_deadline_at is null or d.booking_deadline_at > current_timestamp)
+                    and (d.review_deadline_at is null or d.review_deadline_at > current_timestamp)
                 on conflict (user_id, departure_id) where status in ('pending','approved')
                 do nothing
                 returning id, departure_id , user_id, traveler_count, status, created_at
@@ -46,16 +49,16 @@ public class TourBookingRepository {
     }
 
 
-    public List<TourBookingResponse> findByUserId(Long userId){
+    public List<MyTourBookingResponse> findByUserId(Long userId){
         String sql = """
-                select id, departure_id, user_id, traveler_count, status, created_at
+                select id, departure_id, user_id, traveler_count, status, created_at, rejection_reason
                 from public.tour_bookings
                 where user_id = :userId
                 order by created_at desc, id desc
                 """;
         return jdbcClient.sql(sql)
                 .param("userId", userId)
-                .query(TourBookingResponse.class)
+                .query(MyTourBookingResponse.class)
                 .list();
     }
 
@@ -151,16 +154,21 @@ public class TourBookingRepository {
                 .single();
     }
 
-    public Optional<TourBookingResponse> rejectPendingById(Long bookingId){
+    public Optional<TourBookingResponse> rejectPendingById(Long bookingId, Long reviewerId, String reason){
         String sql = """
                 update public.tour_bookings
-                set status = 'rejected'
+                set status = 'rejected',
+                    reviewed_by = :reviewerId,
+                    reviewed_at = statement_timestamp(),
+                    rejection_reason = :reason
                 where id = :bookingId and status = 'pending'
                 returning id, departure_id, user_id,traveler_count, status, created_at
                 """;
 
         return jdbcClient.sql(sql)
                 .param("bookingId",bookingId)
+                .param("reviewerId", reviewerId)
+                .param("reason",reason)
                 .query(TourBookingResponse.class)
                 .optional();
     }

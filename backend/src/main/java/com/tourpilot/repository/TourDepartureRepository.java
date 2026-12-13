@@ -23,12 +23,13 @@ public class TourDepartureRepository {
                 where d.route_id = :routeId
                     and d.status = 'published'
                     and d.start_date > cast(current_timestamp at time zone 'Asia/Shanghai' as date)
-                    and (booking_deadline_at is null or d.booking_deadline_at > current_timestamp)
                     and d.capacity > coalesce((
                     select sum(b.traveler_count)
                     from public.tour_bookings b
                     where b.departure_id = d.id and b.status = 'approved'
                     ), 0)
+                    and (d.booking_deadline_at is null or d.booking_deadline_at > current_timestamp)
+                    and (d.review_deadline_at is null or d.review_deadline_at > current_timestamp)
                 order by d.start_date, d.id
                 """;
 
