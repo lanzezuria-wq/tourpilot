@@ -5,6 +5,7 @@ import com.tourpilot.dto.TourBookingResponse;
 import com.tourpilot.repository.TourBookingRepository;
 import com.tourpilot.repository.TourDepartureRepository;
 import com.tourpilot.security.TourUserPrincipal;
+import com.tourpilot.service.TourBookingService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,13 +18,16 @@ import java.util.Optional;
 public class TourBookingController {
     private final TourBookingRepository tourBookingRepository;
     private final TourDepartureRepository tourDepartureRepository;
+    private final TourBookingService tourBookingService;
 
     public TourBookingController(
             TourBookingRepository tourBookingRepository,
-            TourDepartureRepository tourDepartureRepository
-    ){
+            TourDepartureRepository tourDepartureRepository,
+            TourBookingService tourBookingService
+    ) {
         this.tourBookingRepository = tourBookingRepository;
         this.tourDepartureRepository = tourDepartureRepository;
+        this.tourBookingService = tourBookingService;
     }
 
     @PostMapping("/api/tour-departures/{departureId}/bookings")
@@ -89,5 +93,46 @@ public class TourBookingController {
     @GetMapping("/api/operator/tour-bookings/pending")
     public ResponseEntity<List<TourBookingResponse>> listPendingBookings(){
         return ResponseEntity.ok(tourBookingRepository.findPendingBookings());
+    }
+
+    @PostMapping("/api/operator/tour-bookings/{bookingId}/approve")
+    public ResponseEntity<TourBookingResponse> approveBooking(
+            @PathVariable("bookingId") Long bookingId,
+            @AuthenticationPrincipal TourUserPrincipal currentUser
+    ){
+        if (bookingId <= 0){
+            return ResponseEntity.badRequest().build();
+        }
+
+        Optional<TourBookingResponse> approved =
+                tourBookingService.approveBooking(bookingId, currentUser.getUserId());
+        if (approved.isPresent()){
+            return ResponseEntity.ok(approved.get());
+        }
+        if (!tourBookingRepository.existsById(bookingId)){
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).build();
+    }
+
+    @PostMapping("/api/operator/tour-bookings/{bookingId}/reject")
+    public ResponseEntity<TourBookingResponse> rejectBooking(
+            @PathVariable("bookingId")Long bookingId
+    ){
+        if (bookingId <= 0){
+            return ResponseEntity.badRequest().build();
+        }
+
+        Optional<TourBookingResponse> rejected = tourBookingRepository.rejectPendingById(bookingId);
+        if (rejected.isPresent()){
+            return ResponseEntity.ok(rejected.get());
+        }
+
+        if (!tourBookingRepository.existsById(bookingId)){
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).build();
     }
 }

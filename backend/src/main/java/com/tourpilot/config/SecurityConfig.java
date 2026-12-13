@@ -45,12 +45,15 @@ public class SecurityConfig {
         String myBookingsPath = "/api/tour-bookings/me";
         String cancelBookingPath = "/api/tour-bookings/*/cancel";
         String pendingBookingsPath = "/api/operator/tour-bookings/pending";
+        String approveBookingPath = "/api/operator/tour-bookings/*/approve";
+        String rejectBookingPath = "/api/operator/tour-bookings/*/reject";
         PathPatternRequestMatcher.Builder paths = PathPatternRequestMatcher.withDefaults();
 
-        http.securityMatcher("/login", "/logout", bookingPath, myBookingsPath,cancelBookingPath, pendingBookingsPath )
+        http.securityMatcher("/login", "/logout", bookingPath, myBookingsPath,cancelBookingPath,
+                        pendingBookingsPath,approveBookingPath,rejectBookingPath )
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers("/login", "/logout").permitAll()
-                        .requestMatchers(pendingBookingsPath).hasRole("OPERATOR")
+                        .requestMatchers(pendingBookingsPath, approveBookingPath,rejectBookingPath).hasRole("OPERATOR")
                         .anyRequest().authenticated())
                 .exceptionHandling(exceptions -> exceptions
                         .defaultAuthenticationEntryPointFor(
@@ -59,7 +62,9 @@ public class SecurityConfig {
                                         paths.matcher(bookingPath),
                                         paths.matcher(myBookingsPath),
                                         paths.matcher(cancelBookingPath),
-                                        paths.matcher(pendingBookingsPath)
+                                        paths.matcher(pendingBookingsPath),
+                                        paths.matcher(approveBookingPath),
+                                        paths.matcher(rejectBookingPath)
 
                                 )
                         ))

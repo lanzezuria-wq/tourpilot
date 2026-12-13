@@ -21,9 +21,9 @@ public class TourBookingService {
         this.bookingRepository = bookingRepository;
         this.departureRepository = departureRepository;
     }
-
+    //并发
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public Optional<TourBookingResponse> approveBooking(Long bookingId){
+    public Optional<TourBookingResponse> approveBooking(Long bookingId,Long reviewerId){
         Optional<TourBookingResponse> pending = bookingRepository.findPendingById(bookingId);
         if (pending.isEmpty()){
             return Optional.empty();
@@ -41,7 +41,7 @@ public class TourBookingService {
             return Optional.empty();
         }
 
-        return bookingRepository.approvePendingById(bookingId);
+        return bookingRepository.approvePendingById(bookingId, reviewerId);
 
     }
 }

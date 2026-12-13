@@ -20,13 +20,18 @@ public class TourBookingRepository {
     public Optional<TourBookingResponse> create(Long departureId, Long userId, int travelerCount){
         String sql = """
                 insert into public.tour_bookings(departure_id, user_id, traveler_count)
-                select id, :userId, :travelerCount
-                from public.tour_departures
-                where id = :departureId
-                    and status = 'published'
-                    and start_date > cast(current_timestamp at time zone 'Asia/Shanghai' as date)
-                    and (booking_deadline_at is null or booking_deadline_at > current_timestamp)
-                    and :travelerCount between 1 and capacity
+                select d.id, :userId, :travelerCount
+                from public.tour_departures d
+                where d.id = :departureId
+                    and d.status = 'published'
+                    and d.start_date > cast(current_timestamp at time zone 'Asia/Shanghai' as date)
+                    and (d.booking_deadline_at is null or d.booking_deadline_at > current_timestamp)
+                    and :travelerCount between 1 and d.capacity - coalesce((
+                    select sum(b.traveler_count)
+                    from public.tour_bookings b
+                    where b.departure_id = d.id
+                        and b.status = 'approved'
+                    ), 0)
                 on conflict (user_id, departure_id) where status in ('pending','approved')
                 do nothing
                 returning id, departure_id , user_id, traveler_count, status, created_at
@@ -111,10 +116,12 @@ public class TourBookingRepository {
                 .optional();
     }
 
-    public Optional<TourBookingResponse> approvePendingById(Long bookingId){
+    public Optional<TourBookingResponse> approvePendingById(Long bookingId, Long reviewerId){
         String sql = """
                 update public.tour_bookings b
-                set status = 'approved'
+                set status = 'approved',
+                    reviewed_by = :reviewerId,
+                    reviewed_at = statement_timestamp()
                 from public.tour_departures d
                 where b.id = :bookingId
                     and b.status = 'pending'
@@ -123,6 +130,33 @@ public class TourBookingRepository {
                     and d.start_date > cast(statement_timestamp() at time zone 'Asia/Shanghai' as date)
                     and (d.review_deadline_at is null or d.review_deadline_at > statement_timestamp())
                 returning b.id, b.departure_id, b.user_id, b.traveler_count, b.status, b.created_at
+                """;
+
+        return jdbcClient.sql(sql)
+                .param("bookingId",bookingId)
+                .param("reviewerId",reviewerId)
+                .query(TourBookingResponse.class)
+                .optional();
+    }
+
+    public boolean existsById(Long bookingId){
+        String sql = """
+                select exists(
+                select 1 from public.tour_bookings where id = :bookingId
+                )
+                """;
+        return jdbcClient.sql(sql)
+                .param("bookingId", bookingId)
+                .query(Boolean.class)
+                .single();
+    }
+
+    public Optional<TourBookingResponse> rejectPendingById(Long bookingId){
+        String sql = """
+                update public.tour_bookings
+                set status = 'rejected'
+                where id = :bookingId and status = 'pending'
+                returning id, departure_id, user_id,traveler_count, status, created_at
                 """;
 
         return jdbcClient.sql(sql)
