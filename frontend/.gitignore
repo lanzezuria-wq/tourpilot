@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 北海附件的本地副本仅供答辩使用，尚未确认公开再分发权限。
+/src/data/beihai.local.json

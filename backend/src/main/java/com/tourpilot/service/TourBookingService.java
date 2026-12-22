@@ -21,7 +21,7 @@ public class TourBookingService {
         this.bookingRepository = bookingRepository;
         this.departureRepository = departureRepository;
     }
-    //并发
+    //并发,把锁团期,算余位,更新排名放一个事务里
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public Optional<TourBookingResponse> approveBooking(Long bookingId,Long reviewerId){
         Optional<TourBookingResponse> pending = bookingRepository.findPendingById(bookingId);

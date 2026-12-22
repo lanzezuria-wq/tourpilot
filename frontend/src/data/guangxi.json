@@ -1,0 +1,1262 @@
+[
+  {
+    "year": 2010,
+    "city": "南宁",
+    "visits": 3542.7,
+    "spending": 234.78
+  },
+  {
+    "year": 2011,
+    "city": "南宁",
+    "visits": 4374.74,
+    "spending": 307.05
+  },
+  {
+    "year": 2012,
+    "city": "南宁",
+    "visits": 5122.07,
+    "spending": 397.13
+  },
+  {
+    "year": 2013,
+    "city": "南宁",
+    "visits": 5840.26,
+    "spending": 469.64
+  },
+  {
+    "year": 2014,
+    "city": "南宁",
+    "visits": 6905.19,
+    "spending": 598.73
+  },
+  {
+    "year": 2015,
+    "city": "南宁",
+    "visits": 8159.14,
+    "spending": 729.93
+  },
+  {
+    "year": 2016,
+    "city": "南宁",
+    "visits": 9499.62,
+    "spending": 903.24
+  },
+  {
+    "year": 2017,
+    "city": "南宁",
+    "visits": 11001.08,
+    "spending": 1109.8
+  },
+  {
+    "year": 2018,
+    "city": "南宁",
+    "visits": 13094.6,
+    "spending": 1368.42
+  },
+  {
+    "year": 2019,
+    "city": "南宁",
+    "visits": 15209.74,
+    "spending": 1699.02
+  },
+  {
+    "year": 2020,
+    "city": "南宁",
+    "visits": 11584.6,
+    "spending": 1215.49
+  },
+  {
+    "year": 2021,
+    "city": "南宁",
+    "visits": 13739.15,
+    "spending": 1529.14
+  },
+  {
+    "year": 2022,
+    "city": "南宁",
+    "visits": 11626.75,
+    "spending": 1278.59
+  },
+  {
+    "year": 2023,
+    "city": "南宁",
+    "visits": 15476.0,
+    "spending": 1721.9
+  },
+  {
+    "year": 2024,
+    "city": "南宁",
+    "visits": 17727.0,
+    "spending": 1790.27
+  },
+  {
+    "year": 2010,
+    "city": "柳州",
+    "visits": 1300.25,
+    "spending": 88.59
+  },
+  {
+    "year": 2011,
+    "city": "柳州",
+    "visits": 1519.63,
+    "spending": 117.38
+  },
+  {
+    "year": 2012,
+    "city": "柳州",
+    "visits": 1904.1,
+    "spending": 150.66
+  },
+  {
+    "year": 2013,
+    "city": "柳州",
+    "visits": 2266.32,
+    "spending": 182.27
+  },
+  {
+    "year": 2014,
+    "city": "柳州",
+    "visits": 2605.43,
+    "spending": 229.09
+  },
+  {
+    "year": 2015,
+    "city": "柳州",
+    "visits": 2901.14,
+    "spending": 281.02
+  },
+  {
+    "year": 2016,
+    "city": "柳州",
+    "visits": 3297.26,
+    "spending": 351.48
+  },
+  {
+    "year": 2017,
+    "city": "柳州",
+    "visits": 4018.78,
+    "spending": 443.49
+  },
+  {
+    "year": 2018,
+    "city": "柳州",
+    "visits": 5336.4,
+    "spending": 598.14
+  },
+  {
+    "year": 2019,
+    "city": "柳州",
+    "visits": 6976.65,
+    "spending": 814.75
+  },
+  {
+    "year": 2020,
+    "city": "柳州",
+    "visits": 5452.29,
+    "spending": 601.75
+  },
+  {
+    "year": 2021,
+    "city": "柳州",
+    "visits": 6436.02,
+    "spending": 742.57
+  },
+  {
+    "year": 2022,
+    "city": "柳州",
+    "visits": 5687.81,
+    "spending": 649.73
+  },
+  {
+    "year": 2023,
+    "city": "柳州",
+    "visits": 8067.0,
+    "spending": 883.89
+  },
+  {
+    "year": 2024,
+    "city": "柳州",
+    "visits": 9142.0,
+    "spending": 891.65
+  },
+  {
+    "year": 2010,
+    "city": "桂林",
+    "visits": 2097.71,
+    "spending": 134.17
+  },
+  {
+    "year": 2011,
+    "city": "桂林",
+    "visits": 2623.78,
+    "spending": 178.21
+  },
+  {
+    "year": 2012,
+    "city": "桂林",
+    "visits": 3110.25,
+    "spending": 230.48
+  },
+  {
+    "year": 2013,
+    "city": "桂林",
+    "visits": 3390.52,
+    "spending": 294.63
+  },
+  {
+    "year": 2014,
+    "city": "桂林",
+    "visits": 3737.84,
+    "spending": 373.77
+  },
+  {
+    "year": 2015,
+    "city": "桂林",
+    "visits": 4253.61,
+    "spending": 453.51
+  },
+  {
+    "year": 2016,
+    "city": "桂林",
+    "visits": 5152.55,
+    "spending": 558.81
+  },
+  {
+    "year": 2017,
+    "city": "桂林",
+    "visits": 7983.89,
+    "spending": 882.89
+  },
+  {
+    "year": 2018,
+    "city": "桂林",
+    "visits": 10640.61,
+    "spending": 1290.89
+  },
+  {
+    "year": 2019,
+    "city": "桂林",
+    "visits": 13519.07,
+    "spending": 1731.75
+  },
+  {
+    "year": 2020,
+    "city": "桂林",
+    "visits": 10231.37,
+    "spending": 1231.09
+  },
+  {
+    "year": 2021,
+    "city": "桂林",
+    "visits": 12234.88,
+    "spending": 1501.79
+  },
+  {
+    "year": 2022,
+    "city": "桂林",
+    "visits": 10693.14,
+    "spending": 1277.39
+  },
+  {
+    "year": 2023,
+    "city": "桂林",
+    "visits": 13899.0,
+    "spending": 1713.44
+  },
+  {
+    "year": 2024,
+    "city": "桂林",
+    "visits": 15986.0,
+    "spending": 1810.34
+  },
+  {
+    "year": 2010,
+    "city": "梧州",
+    "visits": 655.91,
+    "spending": 50.02
+  },
+  {
+    "year": 2011,
+    "city": "梧州",
+    "visits": 840.33,
+    "spending": 64.53
+  },
+  {
+    "year": 2012,
+    "city": "梧州",
+    "visits": 975.98,
+    "spending": 81.26
+  },
+  {
+    "year": 2013,
+    "city": "梧州",
+    "visits": 1131.39,
+    "spending": 100.11
+  },
+  {
+    "year": 2014,
+    "city": "梧州",
+    "visits": 1279.13,
+    "spending": 123.22
+  },
+  {
+    "year": 2015,
+    "city": "梧州",
+    "visits": 1527.79,
+    "spending": 153.78
+  },
+  {
+    "year": 2016,
+    "city": "梧州",
+    "visits": 1727.66,
+    "spending": 192.68
+  },
+  {
+    "year": 2017,
+    "city": "梧州",
+    "visits": 2205.06,
+    "spending": 240.33
+  },
+  {
+    "year": 2018,
+    "city": "梧州",
+    "visits": 3123.46,
+    "spending": 343.42
+  },
+  {
+    "year": 2019,
+    "city": "梧州",
+    "visits": 4197.05,
+    "spending": 463.86
+  },
+  {
+    "year": 2020,
+    "city": "梧州",
+    "visits": 3167.74,
+    "spending": 331.0
+  },
+  {
+    "year": 2021,
+    "city": "梧州",
+    "visits": 3815.74,
+    "spending": 416.65
+  },
+  {
+    "year": 2022,
+    "city": "梧州",
+    "visits": 2798.51,
+    "spending": 291.87
+  },
+  {
+    "year": 2023,
+    "city": "梧州",
+    "visits": 4691.0,
+    "spending": 419.25
+  },
+  {
+    "year": 2024,
+    "city": "梧州",
+    "visits": 5472.0,
+    "spending": 442.49
+  },
+  {
+    "year": 2010,
+    "city": "北海",
+    "visits": 938.43,
+    "spending": 67.17
+  },
+  {
+    "year": 2011,
+    "city": "北海",
+    "visits": 1100.79,
+    "spending": 86.07
+  },
+  {
+    "year": 2012,
+    "city": "北海",
+    "visits": 1311.2,
+    "spending": 110.17
+  },
+  {
+    "year": 2013,
+    "city": "北海",
+    "visits": 1521.16,
+    "spending": 137.28
+  },
+  {
+    "year": 2014,
+    "city": "北海",
+    "visits": 1770.67,
+    "spending": 173.11
+  },
+  {
+    "year": 2015,
+    "city": "北海",
+    "visits": 2143.69,
+    "spending": 219.74
+  },
+  {
+    "year": 2016,
+    "city": "北海",
+    "visits": 2473.24,
+    "spending": 284.34
+  },
+  {
+    "year": 2017,
+    "city": "北海",
+    "visits": 3069.82,
+    "spending": 364.52
+  },
+  {
+    "year": 2018,
+    "city": "北海",
+    "visits": 3935.24,
+    "spending": 499.67
+  },
+  {
+    "year": 2019,
+    "city": "北海",
+    "visits": 5278.85,
+    "spending": 694.63
+  },
+  {
+    "year": 2020,
+    "city": "北海",
+    "visits": 4119.74,
+    "spending": 514.27
+  },
+  {
+    "year": 2021,
+    "city": "北海",
+    "visits": 5124.13,
+    "spending": 666.92
+  },
+  {
+    "year": 2022,
+    "city": "北海",
+    "visits": 3402.84,
+    "spending": 382.39
+  },
+  {
+    "year": 2023,
+    "city": "北海",
+    "visits": 5250.0,
+    "spending": 663.81
+  },
+  {
+    "year": 2024,
+    "city": "北海",
+    "visits": 6578.0,
+    "spending": 842.38
+  },
+  {
+    "year": 2010,
+    "city": "防城港",
+    "visits": 550.08,
+    "spending": 27.89
+  },
+  {
+    "year": 2011,
+    "city": "防城港",
+    "visits": 675.59,
+    "spending": 38.73
+  },
+  {
+    "year": 2012,
+    "city": "防城港",
+    "visits": 806.53,
+    "spending": 50.36
+  },
+  {
+    "year": 2013,
+    "city": "防城港",
+    "visits": 965.11,
+    "spending": 61.79
+  },
+  {
+    "year": 2014,
+    "city": "防城港",
+    "visits": 1168.4,
+    "spending": 76.73
+  },
+  {
+    "year": 2015,
+    "city": "防城港",
+    "visits": 1345.77,
+    "spending": 97.4
+  },
+  {
+    "year": 2016,
+    "city": "防城港",
+    "visits": 1568.79,
+    "spending": 125.37
+  },
+  {
+    "year": 2017,
+    "city": "防城港",
+    "visits": 2016.35,
+    "spending": 164.83
+  },
+  {
+    "year": 2018,
+    "city": "防城港",
+    "visits": 2746.71,
+    "spending": 235.4
+  },
+  {
+    "year": 2019,
+    "city": "防城港",
+    "visits": 3651.69,
+    "spending": 329.39
+  },
+  {
+    "year": 2020,
+    "city": "防城港",
+    "visits": 2767.39,
+    "spending": 245.42
+  },
+  {
+    "year": 2021,
+    "city": "防城港",
+    "visits": 3395.92,
+    "spending": 314.17
+  },
+  {
+    "year": 2022,
+    "city": "防城港",
+    "visits": 668.18,
+    "spending": 47.42
+  },
+  {
+    "year": 2023,
+    "city": "防城港",
+    "visits": 3488.0,
+    "spending": 316.27
+  },
+  {
+    "year": 2024,
+    "city": "防城港",
+    "visits": 3953.0,
+    "spending": 327.79
+  },
+  {
+    "year": 2010,
+    "city": "钦州",
+    "visits": 469.33,
+    "spending": 27.04
+  },
+  {
+    "year": 2011,
+    "city": "钦州",
+    "visits": 570.42,
+    "spending": 40.03
+  },
+  {
+    "year": 2012,
+    "city": "钦州",
+    "visits": 692.74,
+    "spending": 51.02
+  },
+  {
+    "year": 2013,
+    "city": "钦州",
+    "visits": 774.25,
+    "spending": 60.99
+  },
+  {
+    "year": 2014,
+    "city": "钦州",
+    "visits": 868.31,
+    "spending": 75.67
+  },
+  {
+    "year": 2015,
+    "city": "钦州",
+    "visits": 1077.07,
+    "spending": 101.12
+  },
+  {
+    "year": 2016,
+    "city": "钦州",
+    "visits": 1801.21,
+    "spending": 172.02
+  },
+  {
+    "year": 2017,
+    "city": "钦州",
+    "visits": 2564.3,
+    "spending": 252.68
+  },
+  {
+    "year": 2018,
+    "city": "钦州",
+    "visits": 3641.7,
+    "spending": 370.08
+  },
+  {
+    "year": 2019,
+    "city": "钦州",
+    "visits": 4988.03,
+    "spending": 519.21
+  },
+  {
+    "year": 2020,
+    "city": "钦州",
+    "visits": 3875.58,
+    "spending": 390.95
+  },
+  {
+    "year": 2021,
+    "city": "钦州",
+    "visits": 4634.88,
+    "spending": 476.17
+  },
+  {
+    "year": 2022,
+    "city": "钦州",
+    "visits": 3224.8,
+    "spending": 322.49
+  },
+  {
+    "year": 2023,
+    "city": "钦州",
+    "visits": 4792.0,
+    "spending": 460.15
+  },
+  {
+    "year": 2024,
+    "city": "钦州",
+    "visits": 4656.0,
+    "spending": 450.62
+  },
+  {
+    "year": 2010,
+    "city": "贵港",
+    "visits": 623.02,
+    "spending": 34.53
+  },
+  {
+    "year": 2011,
+    "city": "贵港",
+    "visits": 744.62,
+    "spending": 48.59
+  },
+  {
+    "year": 2012,
+    "city": "贵港",
+    "visits": 918.75,
+    "spending": 65.66
+  },
+  {
+    "year": 2013,
+    "city": "贵港",
+    "visits": 1095.16,
+    "spending": 85.88
+  },
+  {
+    "year": 2014,
+    "city": "贵港",
+    "visits": 1266.25,
+    "spending": 107.53
+  },
+  {
+    "year": 2015,
+    "city": "贵港",
+    "visits": 1435.85,
+    "spending": 135.62
+  },
+  {
+    "year": 2016,
+    "city": "贵港",
+    "visits": 1666.6,
+    "spending": 176.79
+  },
+  {
+    "year": 2017,
+    "city": "贵港",
+    "visits": 2090.7,
+    "spending": 235.16
+  },
+  {
+    "year": 2018,
+    "city": "贵港",
+    "visits": 2733.31,
+    "spending": 319.62
+  },
+  {
+    "year": 2019,
+    "city": "贵港",
+    "visits": 3591.84,
+    "spending": 433.81
+  },
+  {
+    "year": 2020,
+    "city": "贵港",
+    "visits": 2701.83,
+    "spending": 323.97
+  },
+  {
+    "year": 2021,
+    "city": "贵港",
+    "visits": 3340.06,
+    "spending": 400.26
+  },
+  {
+    "year": 2022,
+    "city": "贵港",
+    "visits": 2632.28,
+    "spending": 312.0
+  },
+  {
+    "year": 2023,
+    "city": "贵港",
+    "visits": 4307.0,
+    "spending": 450.47
+  },
+  {
+    "year": 2024,
+    "city": "贵港",
+    "visits": 4772.0,
+    "spending": 493.6
+  },
+  {
+    "year": 2010,
+    "city": "玉林",
+    "visits": 712.55,
+    "spending": 49.55
+  },
+  {
+    "year": 2011,
+    "city": "玉林",
+    "visits": 837.47,
+    "spending": 66.95
+  },
+  {
+    "year": 2012,
+    "city": "玉林",
+    "visits": 1023.28,
+    "spending": 88.21
+  },
+  {
+    "year": 2013,
+    "city": "玉林",
+    "visits": 1355.97,
+    "spending": 115.83
+  },
+  {
+    "year": 2014,
+    "city": "玉林",
+    "visits": 1653.75,
+    "spending": 147.53
+  },
+  {
+    "year": 2015,
+    "city": "玉林",
+    "visits": 2027.02,
+    "spending": 196.44
+  },
+  {
+    "year": 2016,
+    "city": "玉林",
+    "visits": 2787.85,
+    "spending": 277.74
+  },
+  {
+    "year": 2017,
+    "city": "玉林",
+    "visits": 3989.88,
+    "spending": 415.49
+  },
+  {
+    "year": 2018,
+    "city": "玉林",
+    "visits": 5243.63,
+    "spending": 576.6
+  },
+  {
+    "year": 2019,
+    "city": "玉林",
+    "visits": 6970.25,
+    "spending": 803.94
+  },
+  {
+    "year": 2020,
+    "city": "玉林",
+    "visits": 5111.37,
+    "spending": 570.05
+  },
+  {
+    "year": 2021,
+    "city": "玉林",
+    "visits": 6353.56,
+    "spending": 729.09
+  },
+  {
+    "year": 2022,
+    "city": "玉林",
+    "visits": 4822.2,
+    "spending": 529.93
+  },
+  {
+    "year": 2023,
+    "city": "玉林",
+    "visits": 5690.0,
+    "spending": 599.47
+  },
+  {
+    "year": 2024,
+    "city": "玉林",
+    "visits": 6404.0,
+    "spending": 600.69
+  },
+  {
+    "year": 2010,
+    "city": "百色",
+    "visits": 952.24,
+    "spending": 56.64
+  },
+  {
+    "year": 2011,
+    "city": "百色",
+    "visits": 1119.78,
+    "spending": 73.23
+  },
+  {
+    "year": 2012,
+    "city": "百色",
+    "visits": 1356.29,
+    "spending": 95.08
+  },
+  {
+    "year": 2013,
+    "city": "百色",
+    "visits": 1680.45,
+    "spending": 121.84
+  },
+  {
+    "year": 2014,
+    "city": "百色",
+    "visits": 1997.8,
+    "spending": 156.01
+  },
+  {
+    "year": 2015,
+    "city": "百色",
+    "visits": 2321.92,
+    "spending": 200.02
+  },
+  {
+    "year": 2016,
+    "city": "百色",
+    "visits": 2716.69,
+    "spending": 259.59
+  },
+  {
+    "year": 2017,
+    "city": "百色",
+    "visits": 3265.21,
+    "spending": 334.46
+  },
+  {
+    "year": 2018,
+    "city": "百色",
+    "visits": 4208.38,
+    "spending": 456.0
+  },
+  {
+    "year": 2019,
+    "city": "百色",
+    "visits": 5582.65,
+    "spending": 624.99
+  },
+  {
+    "year": 2020,
+    "city": "百色",
+    "visits": 4281.82,
+    "spending": 454.91
+  },
+  {
+    "year": 2021,
+    "city": "百色",
+    "visits": 5044.36,
+    "spending": 560.63
+  },
+  {
+    "year": 2022,
+    "city": "百色",
+    "visits": 3354.58,
+    "spending": 368.15
+  },
+  {
+    "year": 2023,
+    "city": "百色",
+    "visits": 5351.0,
+    "spending": 547.81
+  },
+  {
+    "year": 2024,
+    "city": "百色",
+    "visits": 6226.0,
+    "spending": 602.67
+  },
+  {
+    "year": 2010,
+    "city": "贺州",
+    "visits": 487.43,
+    "spending": 34.87
+  },
+  {
+    "year": 2011,
+    "city": "贺州",
+    "visits": 640.12,
+    "spending": 50.62
+  },
+  {
+    "year": 2012,
+    "city": "贺州",
+    "visits": 785.12,
+    "spending": 67.77
+  },
+  {
+    "year": 2013,
+    "city": "贺州",
+    "visits": 999.13,
+    "spending": 96.05
+  },
+  {
+    "year": 2014,
+    "city": "贺州",
+    "visits": 1257.17,
+    "spending": 124.96
+  },
+  {
+    "year": 2015,
+    "city": "贺州",
+    "visits": 1526.53,
+    "spending": 162.44
+  },
+  {
+    "year": 2016,
+    "city": "贺州",
+    "visits": 1775.52,
+    "spending": 208.38
+  },
+  {
+    "year": 2017,
+    "city": "贺州",
+    "visits": 2171.47,
+    "spending": 262.84
+  },
+  {
+    "year": 2018,
+    "city": "贺州",
+    "visits": 3210.58,
+    "spending": 384.9
+  },
+  {
+    "year": 2019,
+    "city": "贺州",
+    "visits": 4299.17,
+    "spending": 538.73
+  },
+  {
+    "year": 2020,
+    "city": "贺州",
+    "visits": 3309.29,
+    "spending": 389.87
+  },
+  {
+    "year": 2021,
+    "city": "贺州",
+    "visits": 3993.97,
+    "spending": 492.36
+  },
+  {
+    "year": 2022,
+    "city": "贺州",
+    "visits": 3022.68,
+    "spending": 344.22
+  },
+  {
+    "year": 2023,
+    "city": "贺州",
+    "visits": 4659.0,
+    "spending": 465.0
+  },
+  {
+    "year": 2024,
+    "city": "贺州",
+    "visits": 5344.0,
+    "spending": 455.2
+  },
+  {
+    "year": 2010,
+    "city": "河池",
+    "visits": 728.01,
+    "spending": 43.32
+  },
+  {
+    "year": 2011,
+    "city": "河池",
+    "visits": 849.13,
+    "spending": 58.41
+  },
+  {
+    "year": 2012,
+    "city": "河池",
+    "visits": 1063.11,
+    "spending": 88.97
+  },
+  {
+    "year": 2013,
+    "city": "河池",
+    "visits": 1281.76,
+    "spending": 111.81
+  },
+  {
+    "year": 2014,
+    "city": "河池",
+    "visits": 1530.09,
+    "spending": 144.39
+  },
+  {
+    "year": 2015,
+    "city": "河池",
+    "visits": 1841.95,
+    "spending": 179.6
+  },
+  {
+    "year": 2016,
+    "city": "河池",
+    "visits": 2154.2,
+    "spending": 230.51
+  },
+  {
+    "year": 2017,
+    "city": "河池",
+    "visits": 2635.58,
+    "spending": 297.22
+  },
+  {
+    "year": 2018,
+    "city": "河池",
+    "visits": 3410.39,
+    "spending": 407.05
+  },
+  {
+    "year": 2019,
+    "city": "河池",
+    "visits": 4493.01,
+    "spending": 548.22
+  },
+  {
+    "year": 2020,
+    "city": "河池",
+    "visits": 3446.45,
+    "spending": 425.02
+  },
+  {
+    "year": 2021,
+    "city": "河池",
+    "visits": 4229.9,
+    "spending": 514.03
+  },
+  {
+    "year": 2022,
+    "city": "河池",
+    "visits": 3508.69,
+    "spending": 400.97
+  },
+  {
+    "year": 2023,
+    "city": "河池",
+    "visits": 5012.0,
+    "spending": 527.71
+  },
+  {
+    "year": 2024,
+    "city": "河池",
+    "visits": 6046.0,
+    "spending": 540.68
+  },
+  {
+    "year": 2010,
+    "city": "来宾",
+    "visits": 353.36,
+    "spending": 15.86
+  },
+  {
+    "year": 2011,
+    "city": "来宾",
+    "visits": 581.56,
+    "spending": 32.88
+  },
+  {
+    "year": 2012,
+    "city": "来宾",
+    "visits": 753.35,
+    "spending": 41.52
+  },
+  {
+    "year": 2013,
+    "city": "来宾",
+    "visits": 855.99,
+    "spending": 50.15
+  },
+  {
+    "year": 2014,
+    "city": "来宾",
+    "visits": 1197.65,
+    "spending": 70.59
+  },
+  {
+    "year": 2015,
+    "city": "来宾",
+    "visits": 1539.39,
+    "spending": 101.18
+  },
+  {
+    "year": 2016,
+    "city": "来宾",
+    "visits": 1806.63,
+    "spending": 133.12
+  },
+  {
+    "year": 2017,
+    "city": "来宾",
+    "visits": 2260.28,
+    "spending": 180.23
+  },
+  {
+    "year": 2018,
+    "city": "来宾",
+    "visits": 2830.02,
+    "spending": 242.19
+  },
+  {
+    "year": 2019,
+    "city": "来宾",
+    "visits": 3510.53,
+    "spending": 325.14
+  },
+  {
+    "year": 2020,
+    "city": "来宾",
+    "visits": 2568.46,
+    "spending": 229.78
+  },
+  {
+    "year": 2021,
+    "city": "来宾",
+    "visits": 3199.96,
+    "spending": 291.85
+  },
+  {
+    "year": 2022,
+    "city": "来宾",
+    "visits": 2629.06,
+    "spending": 240.17
+  },
+  {
+    "year": 2023,
+    "city": "来宾",
+    "visits": 3732.0,
+    "spending": 336.66
+  },
+  {
+    "year": 2024,
+    "city": "来宾",
+    "visits": 4998.0,
+    "spending": 397.9
+  },
+  {
+    "year": 2010,
+    "city": "崇左",
+    "visits": 662.48,
+    "spending": 33.66
+  },
+  {
+    "year": 2011,
+    "city": "崇左",
+    "visits": 779.44,
+    "spending": 46.79
+  },
+  {
+    "year": 2012,
+    "city": "崇左",
+    "visits": 954.81,
+    "spending": 60.64
+  },
+  {
+    "year": 2013,
+    "city": "崇左",
+    "visits": 1106.45,
+    "spending": 73.05
+  },
+  {
+    "year": 2014,
+    "city": "崇左",
+    "visits": 1327.35,
+    "spending": 93.66
+  },
+  {
+    "year": 2015,
+    "city": "崇左",
+    "visits": 1560.5,
+    "spending": 124.59
+  },
+  {
+    "year": 2016,
+    "city": "崇左",
+    "visits": 1991.54,
+    "spending": 173.58
+  },
+  {
+    "year": 2017,
+    "city": "崇左",
+    "visits": 2539.48,
+    "spending": 234.67
+  },
+  {
+    "year": 2018,
+    "city": "崇左",
+    "visits": 3612.36,
+    "spending": 343.71
+  },
+  {
+    "year": 2019,
+    "city": "崇左",
+    "visits": 4726.46,
+    "spending": 471.38
+  },
+  {
+    "year": 2020,
+    "city": "崇左",
+    "visits": 3474.18,
+    "spending": 338.51
+  },
+  {
+    "year": 2021,
+    "city": "崇左",
+    "visits": 4289.29,
+    "spending": 427.34
+  },
+  {
+    "year": 2022,
+    "city": "崇左",
+    "visits": 2421.3,
+    "spending": 236.04
+  },
+  {
+    "year": 2023,
+    "city": "崇左",
+    "visits": 4909.0,
+    "spending": 461.07
+  },
+  {
+    "year": 2024,
+    "city": "崇左",
+    "visits": 7650.0,
+    "spending": 577.56
+  }
+]

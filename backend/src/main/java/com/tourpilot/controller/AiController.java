@@ -3,6 +3,7 @@ package com.tourpilot.controller;
 import com.tourpilot.dto.AiChatRequest;
 import com.tourpilot.dto.AiChatResponse;
 import com.tourpilot.service.AiService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,7 +19,8 @@ public class AiController {
 
 
     @PostMapping("/api/ai/chat")
-    public AiChatResponse chat(@RequestBody AiChatRequest request){
+    public AiChatResponse chat(
+            @Valid @RequestBody AiChatRequest request){
         String answer = aiService.chat(request.message());
         AiChatResponse response = new AiChatResponse(answer);
         return response;

@@ -1,4 +1,8 @@
 package com.tourpilot.dto;
 
-public record AiChatRequest (String message) {
+import jakarta.validation.constraints.NotBlank;
+
+public record AiChatRequest (
+        @NotBlank String message
+) {
 }

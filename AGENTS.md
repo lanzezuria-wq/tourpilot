@@ -4,7 +4,7 @@
 
 - 课题：基于 Spring Boot+Vue 的旅行社智能管理系统设计与实现，导师朱辉。
 - 用户要求严格使用 Java 25、Spring Boot 4.1、Vue 3.5、PostgreSQL 18。
-- 当前阶段仅配置环境；用户要求开始业务开发前，不创建业务源码或构建清单。
+- 已进入业务开发阶段，仅在用户要求的模块内修改，保留其他学习进度。
 - 项目文档使用中文，文件编码为 UTF-8。
 - 开发前读取项目根目录、当前目录适用的 AGENTS.md，保留已有规则。
 - 使用 development-skills 处理项目工作，按范围选择最小修改。
@@ -15,7 +15,10 @@
 - `scripts/check-env.zsh`：检查实际运行版本和数据库连接，不修改数据。
 - `检查环境.command`：供 Finder 双击调用环境检查。
 - `docs/environment.md`：环境安装和使用教程。
-- 尚无业务模块；后续按独立业务或交互职责划分模块。
+- `frontend/src/App.vue` 管理页面导航，`frontend/src/components/` 负责目的地、线路与客流视图，`frontend/src/api/` 负责业务接口。
+- `backend/src/main/java/com/tourpilot/` 的 controller、service、repository、client 分别承担请求、业务、数据库和外部服务调用。
+- `scripts/prepare-beihai.py` 处理本地附件，`docs/tourism-data-sources.md` 登记统计资料。未经授权不得上传北海明细或包含明细的构建产物。
+- 界面参考 Apple 人机界面指南。保留键盘操作、暗色模式、安全区和减少动态效果支持。
 
 ## 源码与模块检查
 
@@ -33,7 +36,8 @@
 - Shell 语法：分别运行 `zsh -n env.zsh`、`zsh -n scripts/check-env.zsh`、`zsh -n 检查环境.command`。
 - 环境检查：`./scripts/check-env.zsh`。
 - 文档检查：使用 development-skills:align-docs 的 `check_docs.py` 检查项目根目录。
-- 业务格式检查、lint、测试和构建尚未配置；初始化业务项目时补齐真实命令。
+- 在根目录运行 `source ./env.zsh`。前端在 `frontend/` 执行 `npm run build`，后端在 `backend/` 执行 `mvn package`，本地缓存齐全时可加 `-o`。
+- 启动脚本检查 `zsh -n 启动演示.command`。前端尚无独立格式检查、lint 和测试脚本，按 README 手动检查各页面和异常分支。
 - 不关闭检查，不滥加忽略项，不删除有效测试来制造通过结果。
 - 缺少检查工具时记录缺口，获得相应配置任务授权后接入。
 - 未运行的检查必须明确标注，不把环境检查写成业务测试通过。

@@ -1,0 +1,278 @@
+.insights {
+  font-variant-numeric: tabular-nums;
+}
+
+.insights.page {
+  padding-top: clamp(24px, 3vw, 42px);
+}
+
+.insights .page-heading {
+  margin-bottom: 24px;
+}
+
+.insights h1 {
+  margin: 0;
+}
+
+.datasets, .switches {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 28px;
+  font-size: 14px;
+  white-space: nowrap;
+  padding: 4px;
+  background: var(--segment);
+}
+
+.datasets a, .switches button {
+  display: grid;
+  place-items: center;
+  padding: 8px 17px;
+  border-radius: 24px;
+  min-height: 36px;
+  color: var(--muted);
+  transition: color 180ms, background 180ms;
+}
+
+.datasets a:hover, .switches button:hover {
+  color: var(--ink);
+}
+
+.report-tools, .insights .panel-top, .insights footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.report-tools {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+.report-tools h2 {
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.switches {
+  font-size: 14px;
+}
+
+.datasets a[aria-current], .switches button[aria-pressed="true"] {
+  background: var(--selection);
+  color: var(--ink);
+  box-shadow: 0 1px 5px #0002;
+  font-weight: 600;
+}
+
+.reports {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(355px, 1fr);
+  gap: 22px;
+}
+
+.insights .panel {
+  padding: clamp(20px, 2vw, 30px);
+  background: var(--paper);
+  border-radius: 24px;
+  box-shadow: var(--glow);
+}
+
+.insights .panel-top {
+  margin-bottom: 16px;
+}
+
+.panel-top h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.insights .total {
+  font-size: 15px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.insights .rank {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  padding-block: 7px;
+}
+
+.insights .rank:last-child {
+  margin-bottom: 0;
+}
+
+.insights .rank > :last-child {
+  text-align: right;
+}
+
+.insights .rank strong {
+  font-weight: 550;
+}
+
+.insights .rank.muted {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.insights .rail {
+  height: 7px;
+  background: var(--rail);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.insights .rail i {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+  transition: width 240ms ease;
+  border-radius: 5px;
+}
+
+.insights .method {
+  margin-block: 18px;
+}
+
+.insights .method strong {
+  margin-right: 6px;
+  color: var(--ink);
+}
+
+.insights footer {
+  color: var(--muted);
+  font-size: 13px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+@media (pointer: coarse), (max-width: 740px) {
+  .datasets a, .switches button, .insights .city-row {
+    min-height: 44px;
+  }
+
+  .insights .switches button {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 960px) {
+  .reports {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 540px) {
+  .insights .switches button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .datasets {
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .datasets a {
+    flex: 1;
+    padding-inline: 6px;
+  }
+
+  .insights .rank {
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .insights .panel {
+    padding: 17px 14px;
+  }
+
+  .panel-top h2 {
+    font-size: 16px;
+  }
+
+  .insights .total {
+    font-size: 13px;
+  }
+
+  .insights .caption {
+    font-size: 13px;
+  }
+}
+
+/* 投影和小尺寸笔记本上优先让图表、明细在同一屏内可见。 */
+@media (min-width: 961px) and (max-height: 940px) {
+  .insights.page {
+    padding-block: clamp(16px, 3vh, 28px) 24px;
+  }
+
+  .insights h1 {
+    font-size: 30px;
+  }
+
+  .insights .page-heading {
+    margin-bottom: 14px;
+  }
+
+  .report-tools {
+    padding: 14px 0;
+  }
+
+  .report-tools h2 {
+    font-size: 19px;
+    margin-bottom: 2px;
+  }
+
+  .insights .panel {
+    padding: 20px 22px;
+  }
+
+  .insights .panel-top {
+    margin-bottom: 12px;
+  }
+
+  .insights .city-row {
+    padding-block: clamp(2px, calc(3vh - 19px), 6px);
+  }
+
+  .insights .method {
+    margin-block: 14px;
+  }
+}
+
+@media (min-width: 961px) and (max-height: 800px) {
+  .insights.page {
+    padding-top: 14px;
+  }
+
+  .insights .page-heading {
+    margin-bottom: 10px;
+  }
+
+  .report-tools {
+    padding-block: 10px;
+  }
+
+  .insights .panel {
+    padding: 16px 20px;
+  }
+
+  .insights .origin {
+    padding-block: 5px;
+  }
+
+  .insights .method {
+    font-size: 13px;
+    margin-block: 10px;
+  }
+}
